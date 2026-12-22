@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Falcon Pacific Official Brand Palette */
+  --color-navy-950: #0a1429;
+  --color-navy-900: #101c36;
+  --color-navy-800: #192b4d;
+  --color-gold-500: #e8b83f;
+  --color-gold-400: #f0c960;
+
+  /* Primary interactive tokens (mapped to Emerald Green #16a36a) */
+  --color-civic-950: #0a1429;
+  --color-civic-900: #108052;
+  --color-civic-800: #16a36a;
+  --color-civic-700: #138c5b;
+  --color-civic-600: #16a36a;
+  --color-civic-100: #e5f6ed;
+  --color-civic-50: #f1faf5;
+
+  /* Warm Gold / Alert accents */
+  --color-ochre-700: #9a6b06;
+  --color-ochre-600: #c79012;
+  --color-ochre-100: #fcf5de;
+
+  /* Neutral surface tokens */
+  --color-paper-50: #f4f7f6;
+  --color-paper-100: #e8edf0;
+  --color-paper-200: #dce3e8;
+  --color-paper-300: #cbd5dd;
+
+  /* Text tokens */
+  --color-ink-900: #101c36;
+  --color-ink-700: #263449;
+  --color-ink-500: #5b6b80;
+  --color-ink-400: #718096;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: var(--color-ink-700);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

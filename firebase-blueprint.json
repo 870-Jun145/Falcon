@@ -1,0 +1,343 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "Site Configuration",
+      "description": "Public organizational profile, verified metrics labels, and contact configuration for Falcon Pacific Migori County Youth Movement.",
+      "type": "object",
+      "properties": {
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 220 },
+        "mission": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "vision": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "history": { "type": "string", "minLength": 10, "maxLength": 2500 },
+        "coreValuesText": { "type": "string", "maxLength": 2500 },
+        "objectivesText": { "type": "string", "maxLength": 2500 },
+        "whatsappGroupMembers": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "whatsappGroupVerifiedNote": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "youthReachedLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "projectsCountLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "officialPhone": { "type": "string", "maxLength": 40 },
+        "officialWhatsapp": { "type": "string", "maxLength": 40 },
+        "officialEmail": { "type": "string", "maxLength": 120 },
+        "officeLocation": { "type": "string", "maxLength": 200 },
+        "registrationInfo": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 240 },
+        "instagramUrl": { "type": "string", "maxLength": 240 },
+        "tiktokUrl": { "type": "string", "maxLength": 240 },
+        "xUrl": { "type": "string", "maxLength": 240 },
+        "languageNote": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["organizationName", "tagline", "mission", "vision", "updatedAt", "updatedBy"]
+    },
+    "Programme": {
+      "title": "Programme",
+      "description": "Core youth empowerment programmes run or planned across Migori County.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Empowerment", "Skills", "Enterprise", "Education", "Talent", "Community", "Leadership"] },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 320 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2500 },
+        "objectives": { "type": "string", "maxLength": 1200 },
+        "targetBeneficiaries": { "type": "string", "maxLength": 240 },
+        "location": { "type": "string", "maxLength": 160 },
+        "impact": { "type": "string", "maxLength": 320 },
+        "status": { "type": "string", "enum": ["Planned", "Ongoing", "Completed"] },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "summary", "description", "status", "published", "featured", "sortOrder", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Activity or Project",
+      "description": "Completed, ongoing, or planned community activities, outreach initiatives, and media items.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "location": { "type": "string", "maxLength": 140 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Ongoing", "Completed", "Planned"] },
+        "impactSummary": { "type": "string", "maxLength": 320 },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "mediaType": { "type": "string", "enum": ["photo", "video"] },
+        "videoUrl": { "type": "string", "maxLength": 400 },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "summary", "location", "dateLabel", "status", "mediaType", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Jobs, scholarships, internships, training, grants, volunteer roles, and youth competitions.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "organization": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Job", "Scholarship", "Internship", "Training", "Grant", "Volunteer", "Competition"] },
+        "location": { "type": "string", "maxLength": 140 },
+        "deadline": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "requirements": { "type": "string", "maxLength": 1000 },
+        "applicationUrl": { "type": "string", "maxLength": 400 },
+        "contactNote": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["Open", "Closed"] },
+        "published": { "type": "boolean" },
+        "submittedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "organization", "category", "location", "deadline", "description", "status", "published", "submittedByUid", "createdAt", "updatedAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Upcoming youth events, workshops, forums, and previous event reports.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "isoDate": { "type": "string", "maxLength": 40 },
+        "timeLabel": { "type": "string", "maxLength": 80 },
+        "venue": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "isUpcoming": { "type": "boolean" },
+        "registrationRequired": { "type": "boolean" },
+        "reportSummary": { "type": "string", "maxLength": 1200 },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "dateLabel", "venue", "summary", "isUpcoming", "registrationRequired", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official news and announcements published by the organization.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "dateLabel": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 320 },
+        "body": { "type": "string", "maxLength": 2500 },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "dateLabel", "summary", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LeadershipMember": {
+      "title": "Leadership Member",
+      "description": "Officials, executive committee members, and coordinators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "position": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 100 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "publicContact": { "type": "string", "maxLength": 140 },
+        "sortOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "position", "sortOrder", "published", "createdAt", "updatedAt"]
+    },
+    "Partner": {
+      "title": "Partner or Sponsor",
+      "description": "Strategic partners, sponsors, and supporting organizations.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tier": { "type": "string", "enum": ["Strategic Partner", "Sponsor", "Supporting Organization"] },
+        "description": { "type": "string", "maxLength": 400 },
+        "websiteUrl": { "type": "string", "maxLength": 240 },
+        "sortOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tier", "sortOrder", "published", "createdAt", "updatedAt"]
+    },
+    "MembershipApplication": {
+      "title": "Membership Application",
+      "description": "Private PII youth membership application submitted by a verified user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "subCounty": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "ward": { "type": "string", "maxLength": 80 },
+        "ageGroup": { "type": "string", "enum": ["18-21", "22-25", "26-30", "31-35", "Under 18 (Parental Consent)"] },
+        "category": { "type": "string", "enum": ["General Youth", "Student", "Volunteer", "Community Leader", "Partner / Alumni"] },
+        "interestArea": { "type": "string", "maxLength": 120 },
+        "motivation": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["Pending", "Under Review", "Approved", "Declined"] },
+        "adminNote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "email", "phone", "subCounty", "ageGroup", "category", "motivation", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "OpportunityApplication": {
+      "title": "Opportunity Application",
+      "description": "Private application submitted for a listed opportunity.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "opportunityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opportunityTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "subCounty": { "type": "string", "maxLength": 80 },
+        "statement": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "portfolioUrl": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Submitted", "Shortlisted", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "opportunityId", "opportunityTitle", "fullName", "email", "phone", "statement", "status", "createdAt", "updatedAt"]
+    },
+    "EventRegistration": {
+      "title": "Event Registration",
+      "description": "Private event RSVP record submitted by a verified user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "subCounty": { "type": "string", "maxLength": 80 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Confirmed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "eventId", "eventTitle", "fullName", "email", "phone", "status", "createdAt", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Contact or Partnership Enquiry",
+      "description": "Private enquiry submitted through the Contact or Become a Partner forms.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "enum": ["General Contact", "Partnership", "Sponsorship", "Media"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["New", "In Review", "Responded"] },
+        "adminNote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "fullName", "email", "subject", "message", "status", "adminNote", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "Admin User",
+      "description": "Authorized dashboard administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["Super Admin", "Content Editor"] },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "addedBy", "createdAt"]
+    },
+    "OnboardingChecklist": {
+      "title": "Client Onboarding Checklist",
+      "description": "Admin-only tracker for the 33 Falcon Pacific onboarding items.",
+      "type": "object",
+      "properties": {
+        "completedIds": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["completedIds", "notes", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{docId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Public organizational configuration document stored at docId 'public'."
+    },
+    "/programmes/{programmeId}": {
+      "schema": { "$ref": "#/entities/Programme" },
+      "description": "Organization empowerment programmes."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Activities, completed and ongoing projects, and media gallery entries."
+    },
+    "/opportunities/{opportunityId}": {
+      "schema": { "$ref": "#/entities/Opportunity" },
+      "description": "Jobs, scholarships, internships, grants, trainings, and community submissions."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Upcoming youth events and previous event reports."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "News and official organizational announcements."
+    },
+    "/leadership/{leaderId}": {
+      "schema": { "$ref": "#/entities/LeadershipMember" },
+      "description": "Leadership officials and organizational committee profiles."
+    },
+    "/partners/{partnerId}": {
+      "schema": { "$ref": "#/entities/Partner" },
+      "description": "Strategic partners, sponsors, and supporting organizations."
+    },
+    "/membershipApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/MembershipApplication" },
+      "description": "Private PII youth membership applications."
+    },
+    "/opportunityApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/OpportunityApplication" },
+      "description": "Private PII applications for listed opportunities."
+    },
+    "/eventRegistrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/EventRegistration" },
+      "description": "Private PII event registration records."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Private PII contact, partnership, and sponsorship enquiries."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "RBAC admin registry keyed by Firebase Auth UID."
+    },
+    "/onboardingChecklist/{docId}": {
+      "schema": { "$ref": "#/entities/OnboardingChecklist" },
+      "description": "Admin-only 33-item client onboarding progress tracker."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Falcon Pacific Migori County Youth Movement",
+  "description": "Official youth empowerment headquarters, opportunities portal, membership platform, and organizational portfolio for Falcon Pacific Migori County Youth Movement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
